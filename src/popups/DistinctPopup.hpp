@@ -12,6 +12,6 @@ class DistinctPopup : public AchievementCategoryPopup {
    public:
     static DistinctPopup* create(AchievementMenu* achievementMenu, Category* category);
 
-    cocos2d::CCNode* createPage(int pageNum);
+    cocos2d::CCNode* createPage(int pageNum) override;
 };
 #endif

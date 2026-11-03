@@ -15,7 +15,7 @@ class PathPopup : public AchievementCategoryPopup {
     void onNavButton(CCObject* sender) override;
     void onArrow(CCObject* sender) override;
 
-    cocos2d::CCNode* createPage(int pageNum);
+    cocos2d::CCNode* createPage(int pageNum) override;
 };
 
 #endif
