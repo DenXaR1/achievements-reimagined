@@ -1,4 +1,7 @@
 #include "AchievementMenu.hpp"
+#include <sstream>
+
+#include <algorithm>
 
 #include "popups/DistinctPopup.hpp"
 #include "popups/PathPopup.hpp"

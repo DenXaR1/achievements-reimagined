@@ -1,5 +1,7 @@
 #include "utils.hpp"
 
+#include <algorithm>
+
 #include <regex>
 
 using namespace geode::prelude;

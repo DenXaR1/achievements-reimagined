@@ -3,6 +3,11 @@
 
 #include <Geode/Geode.hpp>
 
+#include <map>
+#include <string>
+#include <tuple>
+#include <vector>
+
 struct Achievement {
     std::string id;
     std::string title;
