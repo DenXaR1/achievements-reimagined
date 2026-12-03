@@ -1,5 +1,7 @@
 #include "PathPopup.hpp"
 
+#include <algorithm>
+
 using namespace geode::prelude;
 
 PathPopup* PathPopup::create(AchievementMenu* achievementMenu, Category* category) {

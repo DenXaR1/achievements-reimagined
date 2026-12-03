@@ -3,6 +3,9 @@
 
 #include <Geode/Geode.hpp>
 
+#include <map>
+#include <vector>
+
 #include "AchievementCategoryPopup.hpp"
 
 class ShardPopup : public AchievementCategoryPopup {

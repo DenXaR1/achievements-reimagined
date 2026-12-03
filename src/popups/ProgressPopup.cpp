@@ -1,5 +1,7 @@
 #include "ProgressPopup.hpp"
 
+#include <algorithm>
+
 using namespace geode::prelude;
 
 ProgressPopup* ProgressPopup::create(AchievementMenu* achievementMenu, Category* category) {

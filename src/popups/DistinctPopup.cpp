@@ -1,6 +1,8 @@
 #include "DistinctPopup.hpp"
 
+#include <algorithm>
 #include <unordered_map>
+
 
 using namespace geode::prelude;
 

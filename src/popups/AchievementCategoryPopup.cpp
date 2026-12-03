@@ -1,5 +1,7 @@
 #include "AchievementCategoryPopup.hpp"
 
+#include <algorithm>
+
 #include "../AchievementMenu.hpp"
 
 using namespace geode::prelude;

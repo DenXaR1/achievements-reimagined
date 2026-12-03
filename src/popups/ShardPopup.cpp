@@ -1,5 +1,7 @@
 #include "ShardPopup.hpp"
 
+#include <algorithm>
+
 using namespace geode::prelude;
 
 ShardPopup* ShardPopup::create(AchievementMenu* achievementMenu, Category* category) {
