@@ -46,8 +46,8 @@ bool AchievementMenu::init() {
         {"Liked/Disliked Levels", "Liked /\nDisliked\nLevels", "Other", "progress", "like_dislike.png"_spr, {"like", "like##", "like##b"}, "10"},
         {"Rated Levels", "Rated\nLevels", "Other", "progress", "rate.png"_spr, {"rateDiff", "rateDiff##", "rateDiff##b"}, "11"},
         {"Followed Creators", "Followed\nCreators", "Other", "progress", "followed_creators.png"_spr, {"followCreator", "followCreator##"}},
-        {"Friends", "Friends", "Other", "distinct", "friends.png"_spr, {"friends##"}},
-        {"Creator", "Creator", "Other", "distinct", "GJ_hammerIcon_001.png", {"creator##", "submit"}},
+        {"Friends", "Friends", "Other", "distinct", "friends.png"_spr, {"friends##", "follower##"}},
+        {"Creator", "Creator", "Other", "distinct", "GJ_hammerIcon_001.png", {"creator##", "submit", "hyped##"}},
         {"Vaults", "Vaults", "Other", "distinct", "vaults.png"_spr, {"v#"}},
         {"Players Destroyed", "Players\nDestroyed", "Other", "progress", "players_destroyed.png"_spr, {}, "9"},
         {"Secret", "Secret", "Other", "distinct", "secret.png"_spr, {"secret##", "secret##b"}},
@@ -76,7 +76,7 @@ bool AchievementMenu::init() {
 
         Category* category = getCategoryForAchievement(ach->id, betterDescriptions.contains(ach->id) ? std::get<1>(betterDescriptions[ach->id]) : std::string(dict->valueForKey("achievedDescription")->getCString()));
         if (category == nullptr) {
-            log::debug("Category not found for ID: {}", ach->id);
+            log::debug("Category not found for ID: {} (title: {})", ach->id, ach->title);
             continue;
         }
 
