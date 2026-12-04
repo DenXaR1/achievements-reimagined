@@ -32,10 +32,17 @@ bool DistinctPopup::init(AchievementMenu* achievementMenu, Category* category) {
             {"geometry.ach.creator04", 3},
             {"geometry.ach.creator05", 4},
             {"geometry.ach.creator06", 5},
-            {"geometry.ach.creator02", 6}};
+            {"geometry.ach.creator02", 6},
+            {"geometry.ach.hyped01", 7}};
 
-        std::sort(m_category->achievements.begin(), m_category->achievements.end(), [&](Achievement* a, Achievement* b) {
-            return creatorAchievementsOrder[a->id] < creatorAchievementsOrder[b->id];
+        // achievements not listed above go at the end
+        auto orderOf = [&](Achievement* a) {
+            auto it = creatorAchievementsOrder.find(a->id);
+            return it != creatorAchievementsOrder.end() ? it->second : 100;
+        };
+
+        std::stable_sort(m_category->achievements.begin(), m_category->achievements.end(), [&](Achievement* a, Achievement* b) {
+            return orderOf(a) < orderOf(b);
         });
     }
 
