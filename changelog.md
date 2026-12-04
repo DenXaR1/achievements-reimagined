@@ -1,3 +1,11 @@
+# 1.6.1
+
+- Achievements added by future GD updates now show up automatically in a "New" category instead of being skipped
+- Empty categories are hidden
+- Steam exclusive achievements are hidden on mobile, since they can't be earned there
+- Summary page now shows your total progress across all games
+- Progress pages now show how much is left until the next reward
+
 # 1.6.0
 
 - Added the two new 2.209 achievements: Hyped (in the Creator category) and Followed (in the Friends category)
