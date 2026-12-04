@@ -38,6 +38,22 @@ bool ProgressPopup::init(AchievementMenu* achievementMenu, Category* category) {
 
     addLogo();
 
+    // How far away the next unearned reward is
+    for (Achievement* ach : m_category->achievements) {
+        if (achievementManager->isAchievementEarned(ach->id.c_str())) continue;
+
+        int remaining = ach->unlockValue - m_statValue;
+        if (remaining > 0) {
+            auto nextLabel = CCLabelBMFont::create((formatWithCommas(remaining) + " to next reward").c_str(), "bigFont.fnt");
+            nextLabel->setID("next-reward-text");
+            nextLabel->setScale(0.3f);
+            nextLabel->setOpacity(200);
+            nextLabel->setPosition({225.f, 194.f});
+            m_mainLayer->addChild(nextLabel);
+        }
+        break;  // only the first unearned reward matters
+    }
+
     addCornerSprites();
 
     // create pages
