@@ -52,7 +52,9 @@ bool AchievementMenu::init() {
         {"Players Destroyed", "Players\nDestroyed", "Other", "progress", "players_destroyed.png"_spr, {}, "9"},
         {"Secret", "Secret", "Other", "distinct", "secret.png"_spr, {"secret##", "secret##b"}},
         {"Misc", "Misc", "Other", "distinct", "misc.png"_spr, {"rate", "moreGames", "facebook", "youtube", "twitter"}},
-        {"Steam Exclusive", "Steam\nExclusive", "Other", "distinct", "steam.png"_spr, {"steam##"}}};
+        {"Steam Exclusive", "Steam\nExclusive", "Other", "distinct", "steam.png"_spr, {"steam##"}},
+        // Catch-all for achievements added by future GD updates. Keep this LAST (other code indexes categories by position)
+        {"New Achievements", "New", "Other", "distinct", "misc.png"_spr, {}}};
 
     setTitle("Achievements", "goldFont.fnt", 1.0f, 15.f);
 
@@ -76,9 +78,17 @@ bool AchievementMenu::init() {
 
         Category* category = getCategoryForAchievement(ach->id, betterDescriptions.contains(ach->id) ? std::get<1>(betterDescriptions[ach->id]) : std::string(dict->valueForKey("achievedDescription")->getCString()));
         if (category == nullptr) {
-            log::debug("Category not found for ID: {} (title: {})", ach->id, ach->title);
+            log::debug("Category not found for ID: {} (title: {}), adding to New Achievements", ach->id, ach->title);
+            category = &m_achievementCategories.back();  // "New Achievements"
+        }
+
+#ifdef GEODE_IS_MOBILE
+        // Steam exclusive achievements can't be earned on mobile, so don't show or count them
+        if (category->name == "Steam Exclusive") {
+            delete ach;
             continue;
         }
+#endif
 
         if (betterDescriptions.contains(ach->id) && (category->name == "Players Destroyed" || Mod::get()->getSettingValue<bool>("show-secrets"))) {
             ach->unachievedDescription = std::get<0>(betterDescriptions[ach->id]);
@@ -189,6 +199,22 @@ void AchievementMenu::createSummaryPage() {
     subTitle->setPosition({summaryPage->getContentWidth() / 2, 247});
     summaryPage->addChild(subTitle);
 
+    // Overall progress across every game
+    int totalAll = 0;
+    int completedAll = 0;
+    for (const Category& category : m_achievementCategories) {
+        for (const Achievement* achievement : category.achievements) {
+            totalAll++;
+            if (achievementManager->isAchievementEarned(achievement->id.c_str())) {
+                completedAll++;
+            }
+        }
+    }
+    CCNode* totalProgressText = createFractionLabel(completedAll, totalAll);
+    totalProgressText->setID("page-progress-fraction");
+    totalProgressText->setPosition({summaryPage->getContentWidth() / 2, 235});
+    summaryPage->addChild(totalProgressText);
+
     std::vector<std::tuple<std::string, std::string, std::string>> summaryTiles = {
         {"geometry-dash", "Geometry Dash", "geometry_dash.png"_spr},
         {"geometry-dash-meltdown", "Geometry Dash Meltdown", "meltdown.png"_spr},
@@ -279,6 +305,7 @@ void AchievementMenu::createSummaryPage() {
 void AchievementMenu::addCategoryButtons(CCMenu* menuPage, std::string pageTitle, int& totalAchievementsInPage, int& completedAchievementsInPage) {
     for (int i = 0; i < m_achievementCategories.size(); i++) {
         if (m_achievementCategories[i].page != pageTitle) continue;
+        if (m_achievementCategories[i].achievements.empty()) continue;  // nothing to show (e.g. no new achievements)
 
         int totalAchievementsInCategory = m_achievementCategories[i].achievements.size();
         totalAchievementsInPage += totalAchievementsInCategory;
