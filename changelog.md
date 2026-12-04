@@ -1,3 +1,8 @@
+# 1.6.0
+
+- Added the two new 2.209 achievements: Hyped (in the Creator category) and Followed (in the Friends category)
+- Updated for Geode v6.1.0
+
 # 1.5.0
 
 - Reorganized category pages
