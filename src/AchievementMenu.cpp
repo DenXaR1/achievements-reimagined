@@ -82,14 +82,6 @@ bool AchievementMenu::init() {
             category = &m_achievementCategories.back();  // "New Achievements"
         }
 
-#ifdef GEODE_IS_MOBILE
-        // Steam exclusive achievements can't be earned on mobile, so don't show or count them
-        if (category->name == "Steam Exclusive") {
-            delete ach;
-            continue;
-        }
-#endif
-
         if (betterDescriptions.contains(ach->id) && (category->name == "Players Destroyed" || Mod::get()->getSettingValue<bool>("show-secrets"))) {
             ach->unachievedDescription = std::get<0>(betterDescriptions[ach->id]);
             ach->achievedDescription = std::get<1>(betterDescriptions[ach->id]);

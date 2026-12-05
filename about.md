@@ -10,7 +10,8 @@ This mod adds a brand new look to the achievements menu!
 # Credits
 
 - GlowRock: For inspiration and coding help from your 'Better Unlock Progression' mod.
-- GD Wiki: For better descriptions for many secret and vault achievements.
+- [GD Wiki](https://geometry-dash.fandom.com/wiki/Achievements#Vault): For better descriptions for many secret and vault achievements.
+- [GD Docs](https://wyliemaster.github.io/gddocs/#/resources/client/gamesave/achievement?id=achievements): For details on achievement data.
 
 # Reporting Bugs
 

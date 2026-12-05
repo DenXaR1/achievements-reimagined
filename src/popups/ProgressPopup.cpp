@@ -38,20 +38,32 @@ bool ProgressPopup::init(AchievementMenu* achievementMenu, Category* category) {
 
     addLogo();
 
-    // How far away the next unearned reward is
+    // How far away the next unearned reward is (or a note that everything is earned)
+    std::string nextText;
+    ccColor3B nextColor = {255, 255, 255};
+    bool allEarned = true;
     for (Achievement* ach : m_category->achievements) {
         if (achievementManager->isAchievementEarned(ach->id.c_str())) continue;
 
+        allEarned = false;
         int remaining = ach->unlockValue - m_statValue;
         if (remaining > 0) {
-            auto nextLabel = CCLabelBMFont::create((formatWithCommas(remaining) + " to next reward").c_str(), "bigFont.fnt");
-            nextLabel->setID("next-reward-text");
-            nextLabel->setScale(0.3f);
-            nextLabel->setOpacity(200);
-            nextLabel->setPosition({225.f, 194.f});
-            m_mainLayer->addChild(nextLabel);
+            nextText = formatWithCommas(remaining) + " to next reward";
         }
         break;  // only the first unearned reward matters
+    }
+    if (allEarned) {
+        nextText = "All rewards earned!";
+        nextColor = {125, 255, 125};
+    }
+    if (!nextText.empty()) {
+        auto nextLabel = CCLabelBMFont::create(nextText.c_str(), "bigFont.fnt");
+        nextLabel->setID("next-reward-text");
+        nextLabel->setScale(0.3f);
+        nextLabel->setColor(nextColor);
+        nextLabel->setOpacity(200);
+        nextLabel->setPosition({225.f, 194.f});
+        m_mainLayer->addChild(nextLabel);
     }
 
     addCornerSprites();
